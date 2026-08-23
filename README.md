@@ -5,7 +5,7 @@
 <h1 align="center">Comodo AI Companion</h1>
 
 <p align="center">
-  <em>An always-on-top, in-game, Windows overlay that offers an Ai chat feature for game context, tips and tricks, guides, and recent patch release updates. It can also detect in game soundtracks for you lore enthusiasts! =D</em>
+  <em>An always-on-top Windows overlay that sits with you in-game — Gemini chat, soundtrack ID, streaming and social surfaces, and game-aware context without alt-tabbing away.</em>
 </p>
 
 <p align="center">
@@ -19,13 +19,13 @@
 
 When I’m in a game, the last thing I want is to Alt-Tab into Discord, a browser, or a wiki just to ask a simple question, look up a track, or find a guide. I wanted something that sits with me while I play — helpful when I need it, and out of the way when I don’t.
 
-**Comodo AI Companion** is that idea as a Windows overlay. It stays on top of your game so you can chat with Comodo Ai. It can pick up what game you’re running for better context, and **Modo Muze** listens to your game audio to identify the soundtrack when a track hits. There’s also a path for video lookup when you want a quick visual answer, plus the usual overlay polish: always-on-top, opacity settings, auto-hide to a dock, click-through with a recovery hotkey, and in-app updates.
+**Comodo AI Companion** is that idea as a Windows overlay. It stays on top of your game so you can chat with Comodo Ai. It can pick up what game you’re running for better context, and **Modo Muze** listens to your game audio to identify the soundtrack when a track hits. **Modo TV** and **Modo Media** keep streaming and social sites in the overlay. Plus the usual overlay polish: always-on-top, opacity, auto-hide to a dock, click-through with a recovery hotkey, and in-app updates.
 
 Under the hood it’s a Tauri + React desktop app with small local helpers for game detection and Muze, and a cloud API for chat and a few online features.
 
 This repository is the public home for installs and project info from an independent developer. Grab the latest Windows installer from [Releases](https://github.com/deziikuoo/Comodo-AI-Companion/releases).
 
-Still early (**0.2.x**) and actively evolving — shared so people can try it out, send feedback, and follow along to see where it’s headed.
+Current public build is **0.2.6**. Still early and actively evolving — shared so people can try it out, send feedback, and follow along.
 
 ---
 
@@ -57,6 +57,94 @@ Still early (**0.2.x**) and actively evolving — shared so people can try it ou
 
 ---
 
+<h2 align="center">What's working now</h2>
+
+Shipped and usable in **0.2.6**. Items that are coded but unfinished are listed under [In development](#in-development), not here.
+
+### Overlay shell
+
+- Always-on-top frameless window: drag, resize, minimize, close
+- Light / dark color mode, opacity, and saved position / size presets
+- Auto-hide to a side docker icon, with a configurable delay and recovery hotkey
+- Click-through mode so mouse input reaches the game
+- In-app updates from this repo (`Settings → Support → Check for updates`)
+- Boot splash and first-run Gemini setup
+
+### Comodo Ai chat (Gemini, bring your own key)
+
+- Multi-thread chat (“New Agent” + history), streaming replies
+- Game-aware answers using the detected or selected title
+- Image attachments (drag, paste, file picker) and **Screenshot Ask** (hotkey / camera button)
+- Lore companion mode with spoiler levels: Off / Light / On
+- Auto thread titles, rolling history summarize, thumbs feedback
+- Export a thread as Markdown or JSON
+
+### Game detection & Focus
+
+- Auto-detect the running game (process scan) plus catalog search and cover art
+- Manual game picker and override
+- Focus profiles: Casual, Story / Immersion, Ranked Focus, Minimal
+- Pin a profile to a game; Ranked Focus can close Modo TV mid-session
+
+### Modo Muze (soundtrack ID)
+
+- Identifies the track playing from game audio (loopback + Shazam)
+- Session Playlist with listen counts
+- Now Playing banner, share card (copy / save PNG, Spotify / Apple links)
+- Session Diary: archived play sessions, export Markdown / JSON
+- Separate Muze docker icon while you play
+
+### Modo TV
+
+- Provider hub: **YouTube**, Netflix, Hulu, Crunchyroll, Max, Disney+, Prime Video, Tubi
+- YouTube search, URL paste, recent history, in-app watch, and **floating PiP** (this path works)
+- DRM services open in isolated in-app WebViews — you sign in with **your own** subscription
+- Webview zoom and “clear this service’s browsing data” in Settings
+- You must already have access to that catalog. Comodo does not provide a subscription or rip streams.
+
+### Modo Media
+
+- Isolated in-app browsers for Instagram, TikTok, YouTube, Discord, Threads, X, and Reddit
+- Sign in / browse / post yourself — no automation
+- Webview zoom and clearable per-network browsing data
+
+### Settings & support
+
+- Display, Position, Size, Behavior, Chat, Support, and Provider tabs
+- In-app support feedback (creates a GitHub issue + email)
+- [Buy Me a Coffee](https://buymeacoffee.com/deziikuoo) and GitHub Sponsors links
+
+---
+
+<h2 align="center">In development</h2>
+
+Coded or partly shipped, but **not** ready to treat as finished.
+
+- **DRM pop-out PiP** — popping Netflix / Hulu / etc. into a floating window still shows a **black video** (audio can keep playing). YouTube PiP is the working pop-out path.
+- **DRM provider QA** — in-app login / browse / playback still being validated per service. Some sites may block, challenge, or refuse hardware DRM in WebView2.
+- **Related videos / “Find video” from chat** — the UI exists; packaged installs may not get search results until that path is wired through the cloud API.
+- **Whisper cards** — built and opt-in, default **off**. Quiet session tips (playlist, diary, game switch). Still being tuned so they stay out of the way.
+- **Voice input** — mic path exists behind a build flag; not shown in the public installer.
+- **Local soundtrack library (Spectra / OST ingest)** — parked. Live ID uses Shazam, not a local fingerprint DB.
+
+---
+
+<h2 align="center">Planned</h2>
+
+Not built yet (or flag-off with no user UI). Order can change.
+
+- **Live snapshot advice** — optional armed snapshots of the game window for short, labeled tips (not Coach)
+- **Screen-record bursts** — 2–5s capture when a single frame isn’t enough (only if a native spike stays stable)
+- **Coach** — game-specific advice with a confidence gate. Ships only when accuracy is good enough for at least one title
+- **Deeper Muze discovery** — artist pages, related tracks, charts, lyrics / track facts (data exists; no UI yet)
+- **Smoother video-guide flow** from chat (cloud search + watch, without the current local-helper gap)
+- **Voice input** as a shipped, tested WebView2 feature
+- Overlay accessibility and first-run polish from early-user feedback
+
+Out of scope on purpose: unofficial stream ripping, Discord bots, a full local LLM, and reviving the automated Google-login browser (Google blocks it).
+
+---
+
 <h2 align="center">Google Gemini (bring your own key)</h2>
 
 Comodo Ai uses **Google Gemini** on the **free tier**. You create your own API key in [Google AI Studio](https://aistudio.google.com/apikey) and paste it into Comodo once (~2 minute set up, no credit cards, payments, or subscriptions).
@@ -71,10 +159,11 @@ Comodo Ai uses **Google Gemini** on the **free tier**. You create your own API k
 - We **never see or store your Google password**. Sign-in happens on Google’s site.
 - Your Gemini API key is stored **only on your PC** (OS keychain), not in this public repo and not as a Comodo-owned cloud secret.
 - Chat is sent through Comodo’s cloud API to Google so the model can answer; we don’t keep your Google login credentials.
-- Optional “Help improve Comodo” telemetry (if you turn it on) sends only an anonymous install ID, app version, OS/arch, and install/uninstall — not chat contents or your API key.
+- Install / uninstall telemetry sends only an anonymous install ID, app version, and OS/arch — not chat contents or your API key.
 
 You can delete or replace the key anytime in AI Studio and in Comodo’s settings.
 
+---
 
 <h2 align="center">Install guide</h2>
 
@@ -83,6 +172,7 @@ You can delete or replace the key anytime in AI Studio and in Comodo’s setting
 - **Windows 10/11** (64-bit)
 - Network access for chat / updates (and Muze recognition when identifying tracks)
 - A free **Google Gemini API key** if you want Comodo Ai chat (optional to try the shell)
+- Your own accounts for Modo TV / Modo Media sites you want to use
 
 <h3 align="center">Steps</h3>
 
@@ -96,22 +186,7 @@ You can delete or replace the key anytime in AI Studio and in Comodo’s setting
 
 - Windows **SmartScreen** may warn on first run until a paid code-signing certificate is in place — choose *More info* → *Run anyway* if you trust the download from this repo.
 - Closing the app stops **local** helpers on your machine; it does not shut down shared cloud infrastructure for everyone.
-- Existing installs can use **Settings → Support → Check for updates** for in-app updates.
-
----
-
-<h2 align="center">Roadmap & future goals</h2>
-
-Early roadmap — subject to change as the app grows:
-
-- [ ] More polished onboarding and first-run experience  
-- [ ] Stronger game-context awareness and suggestions while you play  
-- [ ] Deeper Modo Muze library / discovery features  
-- [ ] Smoother video-guide flows from chat   
-- [ ] Quality-of-life overlay controls and accessibility  
-- [ ] Listening to feedback from early users and shipping what matters most  
-
-If something’s broken or you have an idea, open an issue or use in-app support feedback when available.
+- Existing installs (0.2.2+) can use **Settings → Support → Check for updates**.
 
 ---
 
