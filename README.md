@@ -27,6 +27,17 @@ This repository is the public home for installs and project info from an indepen
 
 Current public build is **0.2.6**. Still early and actively evolving — shared so people can try it out, send feedback, and follow along.
 
+<h3 align="center">Game display mode</h3>
+
+Comodo sits on top of your game the same way a sticky note sits on a window. If the game is in **Fullscreen** (sometimes called **Exclusive Fullscreen**), the game takes over the whole monitor and Windows will not let another app draw on top of it. Comodo can still run, but you will not see it over the game.
+
+For the overlay to stay visible, set the game to one of these instead:
+
+- **Borderless Windowed** (also called **Borderless Fullscreen**, **Fullscreen Windowed**, or **Windowed Fullscreen**) — looks like fullscreen, no window frame. **Best experience.**
+- **Windowed** — a normal window with a title bar. The overlay works; you may see the desktop around the game.
+
+Look for this in the game’s **Graphics**, **Video**, or **Display** settings. If you only see “Fullscreen,” check for a second dropdown or an “Exclusive” toggle and turn exclusive off.
+
 ---
 
 <h2 align="center">Showcase</h2>
@@ -177,6 +188,7 @@ Not built yet.
 - Windows **SmartScreen** may warn on first run until a paid code-signing certificate is in place — choose *More info* → *Run anyway* if you trust the download from this repo.
 - Closing the app stops **local** helpers on your machine; it does not shut down shared cloud infrastructure for everyone.
 - Existing installs (0.2.2+) can use **Settings → Support → Check for updates**.
+- Use **Borderless Windowed** (or Windowed) in the game — not exclusive Fullscreen — or Comodo will sit behind the game.
 
 ---
 
